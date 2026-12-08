@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IT Fix Guide — step-by-step fixes for common IT problems</title>
+<style>
+:root{--bg:#CFE6FF;--bg2:#EAF4FF;--card:rgba(255,255,255,.78);--line:rgba(20,60,110,.16);--text:#0E2036;--muted:#3A526C;--accent:#F2A516;--accent-text:#8A5200;--on-accent:#1B1200;--star:rgba(255,255,255,0);--cloud:rgba(255,255,255,.9);--glow:rgba(255,196,64,.7);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04050D;--bg2:#0B1030;--card:rgba(12,16,34,.7);--line:rgba(160,185,255,.2);--text:#EEF2FF;--muted:#B2BCD9;--accent:#A9C1FF;--accent-text:#A9C1FF;--on-accent:#05060F;--star:#fff;--cloud:rgba(255,255,255,0);--glow:rgba(150,175,255,.32);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#04050D;--bg2:#0B1030;--card:rgba(12,16,34,.7);--line:rgba(160,185,255,.2);--text:#EEF2FF;--muted:#B2BCD9;--accent:#A9C1FF;--accent-text:#A9C1FF;--on-accent:#05060F;--star:#fff;--cloud:rgba(255,255,255,0);--glow:rgba(150,175,255,.32);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:linear-gradient(180deg,var(--bg),var(--bg2));transition:background .3s,color .3s}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.glow{position:absolute;right:6%;top:-140px;width:520px;height:520px;border-radius:50%;background:var(--glow);filter:blur(90px)}
+.stars{position:absolute;inset:0;color:var(--star);opacity:.9;background-image:radial-gradient(1.5px 1.5px at 12% 18%,currentColor 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,currentColor 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 40%,currentColor 50%,transparent 51%),radial-gradient(2px 2px at 90% 55%,currentColor 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 70%,currentColor 50%,transparent 51%),radial-gradient(2px 2px at 60% 82%,currentColor 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 92%,currentColor 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 28%,currentColor 50%,transparent 51%)}
+.cloud{position:absolute;width:260px;height:70px;border-radius:999px;background:var(--cloud);filter:blur(6px)}
+.c1{left:6%;top:18%}.c2{right:8%;top:58%;width:320px}
+.wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:28px 20px 72px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:44px 0 10px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 26px}
+.brand{font-weight:700}
+button,input{font:inherit;color:inherit}
+.tg{width:66px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:3px;display:flex;align-items:center;cursor:pointer;backdrop-filter:blur(12px)}.thumb{width:28px;height:28px;border-radius:50%;background:#fff;color:#1B1200;display:grid;place-items:center;transition:transform .25s}.thumb svg{width:16px;height:16px}.moon{display:none}:root[data-theme="dark"] .thumb{transform:translateX(30px);background:var(--accent);color:var(--on-accent)}:root[data-theme="dark"] .moon{display:block}:root[data-theme="dark"] .sun{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.search{width:100%;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(12px);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:7px 15px;cursor:pointer;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.count{color:var(--muted);font-size:15px;margin:18px 0 12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;backdrop-filter:blur(12px)}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary small{font-weight:400;color:var(--muted);font-size:14px;white-space:nowrap}
+summary::after{content:"+";color:var(--accent-text);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+.body{padding:0 20px 20px}
+ol{margin:0 0 14px;padding-left:22px}li{margin:6px 0}
+code{background:var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+.esc{border-left:3px solid var(--accent);padding:6px 0 6px 14px;color:var(--muted);font-size:16px}
+.esc b{color:var(--accent-text)}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="glow"></div><div class="stars"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
+<div class="wrap">
+<header><span class="brand">IT Fix Guide</span><button class="tg" id="tg" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="thumb"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button></header>
+<h1>Fix common IT problems yourself.</h1>
+<p class="lead">Search the problem, follow the steps, and know when to ask IT for help. Written from real IT support work.</p>
+<input class="search" id="q" type="search" placeholder="Search: wifi, printer, password, spill…" aria-label="Search problems" autocomplete="off">
+<div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<main id="list"></main>
+<footer>Built by <a href="https://joeluciano.framer.website/">Joe Luciano</a>. Steps are general guidance; follow your company's IT policy first.</footer>
+</div>
+<script>
+var D=[
+{c:"Network",t:"Connected to Wi-Fi but no internet",k:"wifi internet offline dns",s:["Check if other devices on the same Wi-Fi also have no internet.","Turn Wi-Fi off and on, or toggle Airplane mode.","Forget the network, then reconnect and re-enter the password.","Unplug the router/modem for 30 seconds, plug it back in, and wait 2 minutes.","Flush DNS: Windows <code>ipconfig /flushdns</code>; Mac <code>sudo dscacheutil -flushcache</code>."],e:"All devices are offline after restarting the router. The problem is likely the provider or the network, so report it."},
+{c:"Network",t:"Wi-Fi is slow",k:"wifi slow speed lag",s:["Move closer to the router and away from walls and microwaves.","Pause large downloads, cloud backups, and video streams.","Run a speed test, then compare with a cable connection.","Join the 5 GHz network if you see one.","Restart the router and your device."],e:"Cable is also slow, or only some websites are slow."},
+{c:"Network",t:"VPN will not connect",k:"vpn remote work connect",s:["Confirm normal internet works first.","Close and reopen the VPN app, then try again.","Re-enter your credentials and use a fresh MFA code.","Switch network (for example, phone hotspot) and retry.","Write down the exact error message."],e:"The same error appears on another network. Send IT the error message."},
+{c:"Printer",t:"Printer shows offline",k:"printer offline not printing",s:["Check the printer is on, has paper, and shows no error light.","Make sure the printer and your computer use the same network.","Set it as the default printer and untick Use Printer Offline.","Restart the Print Spooler service (Windows: Services, Print Spooler, Restart).","Remove the printer and add it again."],e:"The printer shows an error code or paper jam you cannot clear."},
+{c:"Printer",t:"Print job stuck in queue",k:"printer queue stuck spooler",s:["Open the print queue and cancel all documents.","Restart the Print Spooler service.","Restart the printer.","Print a single page to test."],e:"New jobs still get stuck after a restart."},
+{c:"Account",t:"Forgot password or locked out",k:"password locked account reset login",s:["Check Caps Lock and the keyboard language.","Wait 15 to 30 minutes if your account locks after failed attempts.","Use the self-service password reset page if your company has one.","Contact IT with your employee ID for a manual reset."],e:"You get a lockout or security alert you did not cause. Never share your password with anyone, including IT."},
+{c:"Account",t:"MFA code is rejected",k:"mfa 2fa authenticator code otp",s:["Wait for the next code and enter it quickly.","Set your phone date and time to automatic.","Update the authenticator app and check you used the right account entry.","Try another sign-in method if one is set up."],e:"You lost or replaced your phone. IT must reset your MFA."},
+{c:"Email",t:"Outlook not syncing or receiving",k:"outlook email sync inbox receive",s:["Check your internet connection.","Turn off Work Offline (Send/Receive tab).","Check Junk and the mailbox size limit.","Close and reopen Outlook, or restart your computer.","Try webmail to see if mail arrives there."],e:"Webmail also fails or shows your mailbox as full."},
+{c:"Email",t:"Email stuck in Outbox",k:"outbox send email attachment stuck",s:["Check the recipient address for typos.","Remove large attachments (many mail systems limit around 20 to 25 MB) and share a link instead.","Open the message, then click Send again.","Restart Outlook."],e:"Mail stays stuck after removing attachments."},
+{c:"Slow PC",t:"Computer is slow or freezing",k:"slow freeze lag cpu memory disk",s:["Save your work and restart.","Open Task Manager (Ctrl+Shift+Esc) or Activity Monitor and close apps using high CPU or memory.","Close extra browser tabs and startup programs.","Keep at least 10 to 15 percent of the disk free.","Install pending system updates."],e:"It is still slow after restart and updates, or the fan is loud and the device is hot."},
+{c:"Hardware",t:"Liquid spilled on laptop",k:"spill liquid water coffee wet drink tea soda damage",s:["Act fast: hold the power button until the laptop shuts off completely. Do not wait for a normal shutdown.","Unplug the charger and remove everything connected: USB devices, dock, and cables. Remove the battery only if it is designed to be removed.","Blot the outside with a lint-free cloth or paper towel. Do not shake it and do not use a hair dryer or heat.","Turn the laptop upside down like an open tent so liquid drains away from the keyboard and the inside.","Leave it in a dry, ventilated place for at least 24 to 48 hours. Do not turn it on or charge it while it dries.","Do not rely on rice. It does not dry the inside and can leave dust."],e:"Always. Report it to IT right away and do not power it on or open it yourself. Sugary drinks (soda, juice, sweet coffee) and salt water leave residue that corrodes the board, so the laptop needs a technician as soon as possible. If it later turns on, back up your files immediately."},
+{c:"Hardware",t:"Laptop has no power or will not charge",k:"laptop power charger battery dead not charging turn on",s:["Test the wall outlet with another device, then try a different outlet. Plug in directly instead of using a surge protector.","Check the charger: look for a frayed cable or bent pins, and press the cable firmly into the laptop and the adapter. Use the original charger or one with the same wattage.","Remove everything plugged in: USB devices, dock, and external monitors.","Do a power reset: unplug the charger, hold the power button for 15 to 30 seconds, plug the charger back in, then press power.","If the battery was fully drained, leave it charging for 10 to 15 minutes before trying again.","Look for signs of life: charging light, fan noise, or keyboard lights. If the fan runs but the screen is black, try an external monitor."],e:"There are no lights or fan sounds with a different outlet and charger, or the charger is very hot, smells burnt, or the battery looks swollen. Stop charging it and do not open the laptop yourself."},
+{c:"Hardware",t:"No display or computer will not start",k:"power boot black screen display monitor",s:["Check the charger and power outlet, and try another outlet.","Unplug everything, hold the power button for 15 seconds, then start again.","For a monitor, check the cable and the selected input source.","Listen for fan sounds or beeps and note any lights."],e:"The device still does not start. Do not open it yourself."},
+{c:"Software",t:"App crashes or will not open",k:"app crash software error open",s:["Restart the app and then your computer.","Update the app and your operating system.","Run the app as administrator (Windows) if it needs permission.","Uninstall and reinstall the app if your policy allows.","Note the exact error message."],e:"The error repeats after reinstalling. Send IT a screenshot."},
+{c:"Software",t:"Browser is slow or pages will not load",k:"browser chrome edge cache extension slow",s:["Try a private window to rule out extensions.","Clear cache and cookies for the problem site.","Disable extensions one by one.","Update the browser or try another browser."],e:"Only one company site fails in every browser."}];
+var cats=["All"].concat(D.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var cur="All",q=document.getElementById("q"),list=document.getElementById("list"),chips=document.getElementById("chips"),count=document.getElementById("count");
+function render(){var t=q.value.trim().toLowerCase(),n=0,h="";D.forEach(function(x){var hay=(x.t+" "+x.k+" "+x.c+" "+x.s.join(" ")).toLowerCase();if((cur==="All"||x.c===cur)&&(!t||t.split(/\s+/).every(function(w){return hay.indexOf(w)>-1}))){n++;h+="<details><summary><span>"+x.t+"</span><small>"+x.c+"</small></summary><div class=body><ol>"+x.s.map(function(s){return"<li>"+s+"</li>"}).join("")+"</ol><div class=esc><b>Ask IT for help if:</b> "+x.e+"</div></div></details>"}});list.innerHTML=n?h:'<p class="empty">No guide matches that yet. Try a shorter word, or contact your IT team.</p>';count.textContent=n+(n===1?" guide":" guides")}
+chips.innerHTML=cats.map(function(c){return'<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;[].forEach.call(chips.children,function(x){x.setAttribute("aria-pressed",x===b)});render()});
+q.addEventListener("input",render);render();
+var r=document.documentElement,tg=document.getElementById("tg");function setT(t){r.setAttribute("data-theme",t);tg.setAttribute("aria-checked",t==="dark")}var saved=null;try{saved=localStorage.getItem("theme")}catch(e){}setT(saved||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));tg.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";setT(n);try{localStorage.setItem("theme",n)}catch(e){}});
+</script>
+</body>
+</html>
